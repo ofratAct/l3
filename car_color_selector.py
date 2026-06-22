@@ -10,6 +10,7 @@ ROAD_COLOR = "#4C4C4C"
 WINDOW_COLOR = "#C7D8E0"
 GRILLE_COLOR = "#1E1E1E"
 BORDER_COLOR = "#000000"
+SHADOW_COLOR = "#BFCAD6"
 
 # ==========================
 # פונקציות
@@ -22,50 +23,62 @@ def draw_car(color):
     canvas.create_rectangle(0, 0, 600, 300, fill=BACKGROUND, outline="")
     canvas.create_rectangle(0, 210, 600, 300, fill=ROAD_COLOR, outline="")
 
+    # צללית מתחת לרכב
+    canvas.create_polygon(
+        90, 203, 145, 198, 205, 198, 285, 203, 365, 203,
+        445, 198, 520, 198, 550, 203,
+        fill=SHADOW_COLOR,
+        outline=""
+    )
+
     # גלגלים
-    canvas.create_oval(100, 210, 170, 280, fill="#0F0F0F", outline=BORDER_COLOR, width=2)
-    canvas.create_oval(430, 210, 500, 280, fill="#0F0F0F", outline=BORDER_COLOR, width=2)
-    canvas.create_oval(112, 222, 158, 268, fill="#B5B5B5", outline="")
-    canvas.create_oval(442, 222, 488, 268, fill="#B5B5B5", outline="")
+    canvas.create_oval(95, 210, 165, 280, fill="#0F0F0F", outline=BORDER_COLOR, width=2)
+    canvas.create_oval(425, 210, 495, 280, fill="#0F0F0F", outline=BORDER_COLOR, width=2)
+    canvas.create_oval(107, 222, 153, 268, fill="#B5B5B5", outline="")
+    canvas.create_oval(437, 222, 483, 268, fill="#B5B5B5", outline="")
 
     # גוף המכונית
     canvas.create_polygon(
-        70, 170, 130, 120, 220, 100, 420, 100, 490, 130,
-        535, 170, 535, 190, 500, 190, 480, 210, 130, 210,
-        100, 190, 70, 190,
+        60, 170, 125, 120, 210, 98, 390, 98, 470, 120,
+        535, 170, 535, 188, 500, 188, 475, 206, 430, 206,
+        395, 215, 180, 215, 145, 206, 100, 206, 70, 188,
         fill=color,
         outline=BORDER_COLOR,
         width=3
     )
 
-    # גג/חלק עליון וקווי BYD
+    # קו גג/חלק עליון
     canvas.create_polygon(
-        140, 110, 230, 90, 385, 90, 455, 110,
-        455, 145, 395, 140, 250, 140, 150, 145,
+        140, 110, 225, 88, 375, 88, 455, 110,
+        430, 130, 365, 128, 235, 128, 160, 130,
         fill="#E8E8E8",
         outline=BORDER_COLOR,
         width=2
     )
 
     # חלונות
-    canvas.create_rectangle(155, 115, 245, 145, fill=WINDOW_COLOR, outline=BORDER_COLOR, width=2)
-    canvas.create_rectangle(255, 115, 345, 145, fill=WINDOW_COLOR, outline=BORDER_COLOR, width=2)
-    canvas.create_rectangle(355, 115, 430, 145, fill=WINDOW_COLOR, outline=BORDER_COLOR, width=2)
+    canvas.create_rectangle(155, 112, 245, 142, fill=WINDOW_COLOR, outline=BORDER_COLOR, width=2)
+    canvas.create_rectangle(255, 112, 345, 142, fill=WINDOW_COLOR, outline=BORDER_COLOR, width=2)
+    canvas.create_rectangle(355, 112, 430, 142, fill=WINDOW_COLOR, outline=BORDER_COLOR, width=2)
 
     # סבכה קדמית
-    canvas.create_rectangle(210, 145, 395, 170, fill=GRILLE_COLOR, outline="", width=0)
-    canvas.create_rectangle(220, 146, 385, 149, fill="#8A8A8A", outline="")
-    canvas.create_line(245, 146, 245, 170, fill="#DADADA", width=2)
-    canvas.create_line(300, 146, 300, 170, fill="#DADADA", width=2)
-    canvas.create_line(355, 146, 355, 170, fill="#DADADA", width=2)
+    canvas.create_rectangle(205, 142, 395, 168, fill=GRILLE_COLOR, outline="", width=0)
+    canvas.create_rectangle(220, 143, 380, 147, fill="#8A8A8A", outline="")
+    canvas.create_line(245, 143, 245, 168, fill="#DADADA", width=2)
+    canvas.create_line(300, 143, 300, 168, fill="#DADADA", width=2)
+    canvas.create_line(355, 143, 355, 168, fill="#DADADA", width=2)
 
-    # פנסים
-    canvas.create_oval(95, 165, 115, 182, fill="#F8F4A2", outline=BORDER_COLOR, width=1)
-    canvas.create_oval(490, 165, 510, 182, fill="#F8F4A2", outline=BORDER_COLOR, width=1)
+    # פנסים קדמיים ואחוריים
+    canvas.create_oval(82, 164, 104, 182, fill="#F8F4A2", outline=BORDER_COLOR, width=1)
+    canvas.create_oval(492, 164, 514, 182, fill="#F8F4A2", outline=BORDER_COLOR, width=1)
+    canvas.create_oval(145, 186, 170, 203, fill="#2A2A2A", outline=BORDER_COLOR, width=1)
+    canvas.create_oval(430, 186, 455, 203, fill="#2A2A2A", outline=BORDER_COLOR, width=1)
 
-    # קווי עיצוב
-    canvas.create_line(150, 120, 185, 90, fill="#999999", width=2)
-    canvas.create_line(420, 120, 385, 90, fill="#999999", width=2)
+    # קווי עיצוב/לוגו
+    canvas.create_line(150, 118, 186, 89, fill="#999999", width=2)
+    canvas.create_line(420, 118, 384, 89, fill="#999999", width=2)
+    canvas.create_line(260, 98, 260, 128, fill="#BDBDBD", width=2)
+    canvas.create_line(320, 98, 320, 128, fill="#BDBDBD", width=2)
 
 
 def change_color(name, color):
