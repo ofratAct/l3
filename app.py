@@ -27,7 +27,7 @@ def choose_custom_color():
 
 root = tk.Tk()
 
-root.title("Actuarial Dashboard GUI")
+root.title("Car Color Selector")
 root.geometry("700x500")
 root.configure(bg="white")
 
@@ -37,7 +37,7 @@ root.configure(bg="white")
 
 title_label = tk.Label(
     root,
-    text="Actuarial Insurance System",
+    text="Car Color Selection",
     font=("Arial", 20, "bold"),
     bg="white"
 )
@@ -104,7 +104,7 @@ custom_btn.pack(pady=15)
 
 status_label = tk.Label(
     root,
-    text="Current Color: White",
+    text="Current Car Color: White",
     font=("Arial", 14),
     bg="white"
 )
